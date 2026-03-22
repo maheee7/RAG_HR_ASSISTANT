@@ -22,6 +22,7 @@ def store_in_pinecone(chunks: List[str], embeddings: List[List[float]], namespac
             }
         }
         vectors_to_upsert.append(vector_data)
+
     
     # Upsert vectors in batches (Pinecone recommends batch size of 100)
     batch_size = 100

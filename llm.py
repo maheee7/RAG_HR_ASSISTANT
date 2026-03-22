@@ -13,11 +13,12 @@ def query_llm_with_context(query: str, context: str):
     let the user know that you cannot provide an answer based on the given context.
     """
     response = client.chat.completions.create(
-        model="qwen/qwen3-32b",
+        model="llama-3.3-70b-versatile",
         messages=[
             {"role": "system", "content": system_content},
             {"role": "user", "content": f"Query: {query}\n\nContext:\n{context}"}
         ],
         temperature=0.4
     )
+
     return response.choices[0].message.content
