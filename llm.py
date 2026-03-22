@@ -4,7 +4,7 @@ import os
 
 load_dotenv()
 
-client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+client = OpenAI(api_key=os.getenv("GROK_API_KEY"),base_url="https://api.groq.com/openai/v1")
 
 def query_llm_with_context(query: str, context: str):
     system_content = """You are a helpful assistant for answering user queries based on provided context. 
@@ -13,7 +13,7 @@ def query_llm_with_context(query: str, context: str):
     let the user know that you cannot provide an answer based on the given context.
     """
     response = client.chat.completions.create(
-        model="gpt-3.5-turbo",
+        model="qwen/qwen3-32b",
         messages=[
             {"role": "system", "content": system_content},
             {"role": "user", "content": f"Query: {query}\n\nContext:\n{context}"}
